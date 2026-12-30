@@ -8,8 +8,9 @@ Plain HTML and one inlined stylesheet, no framework. [`scripts/build.ts`](./scri
 
 |                                            |                                                                                |
 | :----------------------------------------- | :----------------------------------------------------------------------------- |
-| [`pages/index.md`](./pages/index.md)       | the home page: bio, projects, personal. `<!-- posts -->` becomes the blog list |
+| [`pages/index.en.md`](./pages/index.en.md) | the home page: bio, projects, personal. `<!-- posts -->` becomes the blog list |
 | [`pages/blog/`](./pages/blog)              | blog posts                                                                     |
+| [`src/locales.ts`](./src/locales.ts)       | languages and their interface text                                             |
 | [`src/templates.ts`](./src/templates.ts)   | HTML around the content                                                        |
 | [`src/style.css`](./src/style.css)         | all of the styling                                                             |
 
@@ -18,6 +19,23 @@ The build also writes the RSS feed, sitemap, link-preview images and redirects f
 ## writing
 
 Posts take `title`, `date`, and optional `description`, `tags`, and `draft` in their frontmatter. Drafts show up in dev but are left out of the build. Posts can also be written through the Decap CMS editor at `/admin`.
+
+## languages
+
+English lives at `/`, Chinese at `/zh/`. Files carry their language in the name:
+
+```
+pages/index.en.md            → /
+pages/index.zh.md            → /zh/
+pages/blog/my-post.en.md     → /blog/my-post/
+pages/blog/my-post.zh.md     → /zh/blog/my-post/
+```
+
+- A language is published once its home page exists.
+- Translating a post is optional. Without a `.zh.md` file, the Chinese blog list links to the English post and says so. `pnpm build` prints which posts are missing a version.
+- `draft: true` in a translation holds back only that translation. In the English file it holds back both.
+- Headings on the Chinese home page need the English ids, like `## 博客 {#blog}`, so links to sections keep working.
+- Each language has its own RSS feed (`/rss.xml`, `/zh/rss.xml`). Both versions of a post share one comment thread.
 
 ## run it locally
 

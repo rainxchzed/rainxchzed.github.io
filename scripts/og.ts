@@ -7,7 +7,9 @@ import sharp from 'sharp'
 import { SITE } from './site.ts'
 
 // Satori reads TTF/OTF/WOFF, not WOFF2
-const font = await readFile(fileURLToPath(import.meta.resolve('@fontsource/lato/files/lato-latin-400-normal.woff')))
+const load = (file: string) => readFile(fileURLToPath(import.meta.resolve(file)))
+const lato = await load('@fontsource/lato/files/lato-latin-400-normal.woff')
+const chinese = await load('@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-400-normal.woff')
 
 export async function renderOg(title: string, output: string) {
   const svg = await satori(
@@ -22,7 +24,7 @@ export async function renderOg(title: string, output: string) {
           height: '100%',
           background: '#ffffff',
           padding: '80px',
-          fontFamily: 'Lato',
+          fontFamily: 'Lato, Noto Sans SC',
         },
         children: [
           {
@@ -58,7 +60,10 @@ export async function renderOg(title: string, output: string) {
     {
       width: 1200,
       height: 630,
-      fonts: [{ name: 'Lato', data: font, weight: 400, style: 'normal' }],
+      fonts: [
+        { name: 'Lato', data: lato, weight: 400, style: 'normal' },
+        { name: 'Noto Sans SC', data: chinese, weight: 400, style: 'normal' },
+      ],
     },
   )
   await sharp(Buffer.from(svg)).png().toFile(output)
