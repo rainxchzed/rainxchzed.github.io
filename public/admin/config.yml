@@ -10,9 +10,16 @@ publish_mode: editorial_workflow
 media_folder: public/uploads
 public_folder: /uploads
 
+# Saves each post as <slug>.en.md and <slug>.zh.md. The Chinese side can stay empty.
+i18n:
+  structure: multiple_files
+  locales: [en, zh]
+  default_locale: en
+
 collections:
   - name: blog
     label: Blog Posts
+    i18n: true
     folder: pages/blog
     create: true
     delete: true
@@ -23,13 +30,13 @@ collections:
     summary: "{{title}} — {{date}}"
     preview_path: "blog/{{slug}}"
     fields:
-      - { name: title, label: Title, widget: string }
-      - { name: description, label: Description, widget: string, required: false, hint: "One-sentence summary for previews and RSS." }
-      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: title, label: Title, widget: string, i18n: true }
+      - { name: description, label: Description, widget: string, required: false, i18n: true, hint: "One-sentence summary for previews and RSS." }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, i18n: duplicate }
       - name: tags
         label: Tags
         widget: list
         required: false
         field: { name: tag, widget: string }
-      - { name: draft, label: Draft, widget: boolean, default: false, required: false }
-      - { name: body, label: Body, widget: markdown }
+      - { name: draft, label: Draft, widget: boolean, default: false, required: false, i18n: true, hint: "A draft in English holds back every language. A draft in Chinese holds back only the Chinese version." }
+      - { name: body, label: Body, widget: markdown, i18n: true }

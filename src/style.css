@@ -17,6 +17,14 @@
   font-display: swap;
 }
 
+/* Chinese text comes from the reader's system fonts. Dashes, quotes and ellipses also exist
+   in Lato, but too narrow for Chinese, so all punctuation is taken from the Chinese font. */
+@font-face {
+  font-family: 'Chinese Marks';
+  src: local('PingFang SC'), local('PingFangSC-Regular'), local('Microsoft YaHei'), local('Noto Sans CJK SC'), local('Noto Sans SC');
+  unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026, U+3000-303F, U+FF00-FFEF;
+}
+
 :root {
   --text: #1f2328;
   --heading: #111;
@@ -49,6 +57,25 @@ body {
   font-size: 14.5px;
   line-height: 1.58;
   -webkit-font-smoothing: antialiased;
+}
+
+body:lang(zh),
+[lang^='zh'] {
+  font-family: 'Chinese Marks', Lato, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+}
+
+/* Chinese has no italics */
+:lang(zh) em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+body:lang(zh) {
+  line-height: 1.75;
+}
+
+:is(h1, h2):lang(zh) {
+  letter-spacing: 0;
 }
 
 a,
@@ -224,6 +251,14 @@ footer {
   margin: 0 0 32px;
 }
 
+.post .links .language {
+  margin-left: auto;
+}
+
+.post .links :has(+ .language)::after {
+  content: none;
+}
+
 .post h1 {
   margin-bottom: 6px;
 }
@@ -232,6 +267,10 @@ article {
   margin: 24px 0 36px;
   font-size: 16px;
   line-height: 1.65;
+}
+
+article:lang(zh) {
+  line-height: 1.85;
 }
 
 article p,
