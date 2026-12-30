@@ -14,7 +14,7 @@ import deflist from 'markdown-it-deflist'
 import linkAttributes from 'markdown-it-link-attributes'
 import { DEFAULT_LOCALE, LIVE_LOCALES, LOCALES } from '../src/locales.ts'
 import { homePage, homes, postPage, redirectPage, simplePage } from '../src/templates.ts'
-import { SITE } from './site.ts'
+import { OLD_SLUGS, SITE } from './site.ts'
 
 const DIST = 'dist'
 const FONTS = ['lato-latin-400-normal', 'lato-latin-700-normal', 'lato-latin-400-italic']
@@ -78,6 +78,7 @@ async function readPosts(drafts: boolean) {
     entries.set(slug, entry)
     entry[locale] = {
       slug,
+      originalSlug: OLD_SLUGS[slug] ?? slug,
       locale,
       path: `${LOCALES[locale].base}/blog/${encodeURIComponent(slug)}/`,
       title: data.title,
@@ -135,8 +136,10 @@ function feed(locale: Locale, posts: Post[]) {
   for (const post of posts) {
     feed.addItem({
       title: post.title,
-      // English GUIDs stay on the old Astro-era URL so feed readers don't re-list old entries
-      id: locale === DEFAULT_LOCALE ? `${SITE.url}/posts/${post.slug}/` : SITE.url + post.path,
+      // GUIDs stay on the first URL a post had so feed readers don't re-list old entries
+      id: locale === DEFAULT_LOCALE
+        ? `${SITE.url}/posts/${post.originalSlug}/`
+        : `${SITE.url}${base}/blog/${encodeURIComponent(post.originalSlug)}/`,
       link: SITE.url + post.path,
       description: post.description,
       content: post.html.replaceAll(/(src|href)="\//g, `$1="${SITE.url}/`),
@@ -188,10 +191,14 @@ export async function build({ dev = false } = {}) {
   }
   for (const entry of entries) {
     const versions = versionsOf(entry)
-    for (const post of versions)
-      await write(`${LOCALES[post.locale].base}/blog/${post.slug}/index.html`, postPage(post, versions))
+    for (const post of versions) {
+      const blog = `${LOCALES[post.locale].base}/blog`
+      await write(`${blog}/${post.slug}/index.html`, postPage(post, versions))
+      if (post.originalSlug !== post.slug)
+        await write(`${blog}/${post.originalSlug}/index.html`, redirectPage(post.path))
+    }
     // The blog used to live at /posts
-    await write(`posts/${versions[0].slug}/index.html`, redirectPage(versions[0].path))
+    await write(`posts/${versions[0].originalSlug}/index.html`, redirectPage(versions[0].path))
   }
   await write('posts/index.html', redirectPage('/#blog'))
   await write('projects/index.html', redirectPage('/#projects'))

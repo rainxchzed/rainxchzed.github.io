@@ -11,6 +11,8 @@ export interface Version {
 
 export interface Post extends Version {
   slug: string
+  /** The slug it was first published under, which comments and RSS entries are tied to */
+  originalSlug: string
   title: string
   description?: string
   date: Date
@@ -164,7 +166,7 @@ data-repo-id="R_kgDOR_9_JA"
 data-category="General"
 data-category-id="DIC_kwDOR_9_JM4C6poe"
 data-mapping="specific"
-data-term="posts/${encodeURIComponent(post.slug)}/"
+data-term="posts/${encodeURIComponent(post.originalSlug)}/"
 data-strict="0"
 data-reactions-enabled="1"
 data-emit-metadata="0"

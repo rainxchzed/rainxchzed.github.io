@@ -20,6 +20,8 @@ The build also writes the RSS feed, sitemap, link-preview images and redirects f
 
 Posts take `title`, `date`, and optional `description`, `tags`, and `draft` in their frontmatter. Drafts show up in dev but are left out of the build. Posts can also be written through the Decap CMS editor at `/admin`.
 
+The file name is the post's URL. To change the URL of a published post, rename its files and add the old name to `OLD_SLUGS` in [`scripts/site.ts`](./scripts/site.ts), so old links redirect and the comments stay attached.
+
 ## languages
 
 English lives at `/`, Chinese at `/zh/`. Files carry their language in the name:
