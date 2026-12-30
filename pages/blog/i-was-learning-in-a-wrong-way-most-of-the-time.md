@@ -1,5 +1,5 @@
 ---
-title: I was learning in a wrong way most of the time
+title: I was learning the wrong way most of the time
 date: 2026-06-16
 draft: false
 ---

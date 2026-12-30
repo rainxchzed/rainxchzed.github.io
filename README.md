@@ -1,37 +1,34 @@
 **[rainxchzed.dev](https://rainxchzed.dev)**
 
-personal site of Usmon, a 17-year-old developer focused on machine learning
+personal site of Usmon, a developer working on machine learning
 
-## about
+## how it works
 
-I'm Usmon, a 17-year-old developer currently focused on machine learning. Before that, I built Android and Kotlin Multiplatform apps, including [Komi Store](https://github.com/komi-store/komi-store) (a cross-platform app store for releases on GitHub, Codeberg and other forges) and [RikkaUi](https://github.com/rainxchzed/RikkaUi) (a shadcn-for-Compose design system).
+Plain HTML and one inlined stylesheet, no framework. [`scripts/build.ts`](./scripts/build.ts) turns the Markdown in [`pages/`](./pages) into `dist/`, which GitHub Pages serves.
 
-## stack
+|                                            |                                                                                |
+| :----------------------------------------- | :----------------------------------------------------------------------------- |
+| [`pages/index.md`](./pages/index.md)       | the home page: bio, projects, personal. `<!-- posts -->` becomes the blog list |
+| [`pages/blog/`](./pages/blog)              | blog posts                                                                     |
+| [`src/templates.ts`](./src/templates.ts)   | HTML around the content                                                        |
+| [`src/style.css`](./src/style.css)         | all of the styling                                                             |
 
-Built on [Anthony Fu](https://github.com/antfu)'s toolchain, following the design of [antfu.me](https://antfu.me):
-
-|          |                                                                                                                                                |
-| :------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| app      | [Vue](https://vuejs.org) + [Vite](https://vite.dev), prerendered with [vite-ssg](https://github.com/antfu-collective/vite-ssg)                 |
-| styling  | [UnoCSS](https://unocss.dev) with attributify mode and [Iconify](https://icones.js.org) icons                                                    |
-| content  | Markdown pages via [unplugin-vue-markdown](https://github.com/unplugin/unplugin-vue-markdown), code highlighting by [Shiki](https://shiki.style) |
-| utils    | [VueUse](https://vueuse.org), file-based routing from `vue-router`                                                                             |
-| lint     | [@antfu/eslint-config](https://github.com/antfu/eslint-config)                                                                                 |
-| comments | [giscus](https://giscus.app) on GitHub Discussions                                                                                             |
-| hosting  | GitHub Pages                                                                                                                                   |
+The build also writes the RSS feed, sitemap, link-preview images and redirects from old URLs. Comments are [giscus](https://giscus.app) on GitHub Discussions.
 
 ## writing
 
-Blog entries are Markdown files in [`pages/blog/`](./pages/blog). Frontmatter takes `title`, `date`, and optional `description`, `tags`, and `draft`. Drafts render in dev but are left out of the build. They can also be written through the Decap CMS editor at `/admin`.
+Posts take `title`, `date`, and optional `description`, `tags`, and `draft` in their frontmatter. Drafts show up in dev but are left out of the build. Posts can also be written through the Decap CMS editor at `/admin`.
 
 ## run it locally
 
+Needs Node 24.2 or newer.
+
 ```bash
 pnpm install
-pnpm dev     # → http://localhost:3333
+pnpm dev     # → http://localhost:3333, refresh to see edits
 pnpm build   # → dist/
 ```
 
 ## credits
 
-Design and parts of the code (prose styles, plum background, theme transition) are adapted from [antfu.me](https://github.com/antfu/antfu.me), MIT licensed.
+Design follows [Jeff Dean's homepage](https://jeffdean.info), itself inspired by [Jon Barron's](https://jonbarron.info).

@@ -1,25 +1,14 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "jsx": "preserve",
-    "lib": ["DOM", "ESNext"],
-    "baseUrl": ".",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "paths": {
-      "~/*": ["src/*"]
-    },
-    "resolveJsonModule": true,
-    "types": [
-      "node",
-      "vite/client",
-      "vue-router/auto",
-      "unplugin-icons/types/vue"
-    ],
+    "lib": ["ESNext"],
+    "module": "NodeNext",
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
     "strict": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "erasableSyntaxOnly": true,
     "skipLibCheck": true
   },
-  "exclude": ["dist", "node_modules"]
+  "include": ["src", "scripts"]
 }

@@ -4,5 +4,4 @@ shellEmulator: true
 packages: []
 
 allowBuilds:
-  esbuild: true
   sharp: true
