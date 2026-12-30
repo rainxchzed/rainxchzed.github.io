@@ -1,29 +1,42 @@
 ---
 title: Usmon N.
-description: 17 y/o developer focused on machine learning. Previously Android & Kotlin Multiplatform.
-art: plum
+photo: https://avatars.githubusercontent.com/u/151833656?v=4&s=430
+photoAlt: A field at sunset
 ---
 
-Hey! I'm Usmon, a 17-year-old developer currently focused on machine learning. Before that, I built Android and {Kotlin Multiplatform} apps.
+I'm a developer working on machine learning. Right now I'm studying the fundamentals of LLMs.
 
-Creator of {Komi Store} {RikkaUi} {RikkaIcons}
+Before that, I built Android and [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html) apps. The biggest is [**Komi Store**](https://github.com/komi-store/komi-store), an open-source app store for apps released on GitHub, Codeberg and other forges, with 25,000+ GitHub stars and 1M+ downloads.
 
-I like building things non-tech users can use with ease, and I'm diving deep into mathematics and the art of learning itself. I love beautiful UIs and open source.
+I like computers, and making them easy to use for people who aren't technical. I'd rather build a clear UI than a fancy one. Most of what I build is open source.
 
-You can find the [full list of projects here](/projects). I write on my [blog](/blog) about what I'm learning and building.
+## Projects
 
----
+nets-from-nets
+: Experiments with neural networks that read, rebuild and edit other networks. ([code](https://github.com/rainxchzed/nets-from-nets))
 
-Find me on
+tried-it
+: A searchable record of machine learning ideas that someone already tried and what happened, failed ones included. ([records](https://rainxchzed.dev/tried-it/) / [code](https://github.com/rainxchzed/tried-it))
 
-<p flex="~ gap-2 wrap" class="mt--2!">
-  <a href="https://github.com/rainxchzed" target="_blank"><span op75 i-simple-icons-github /> GitHub</a>
-  <a href="https://linkedin.com/in/rainxchzed" target="_blank"><span op75 i-simple-icons-linkedin /> LinkedIn</a>
-  <a href="/rss.xml" target="_blank"><span op75 i-ri-rss-fill /> RSS</a>
-</p>
+Komi Store
+: A free app store for apps released on GitHub, Codeberg and Forgejo, on Android, Windows, macOS and Linux. I started it in December 2024 as GitHub Store. ([website](https://www.komistore.app) / [code](https://github.com/komi-store/komi-store))
 
-Or mail me at <a href="mailto:rainxch.dev@gmail.com" font-mono>rainxch.dev@gmail.com</a>
+RikkaUI
+: A component library and design system for Compose Multiplatform, inspired by shadcn/ui. ([docs](https://www.rikkaui.dev) / [code](https://github.com/rainxchzed/RikkaUi))
 
----
+RikkaIcons
+: Semantic icons for Compose Multiplatform: one API, any icon pack. ([code](https://github.com/rainxchzed/RikkaIcons))
 
-<Newsletter />
+## Blog
+
+I write about what I'm learning and building. You can follow along by [email](https://buttondown.com/rainxchzed) or [RSS](/rss.xml).
+
+<!-- posts -->
+
+## Personal
+
+Outside of code, I'm into Japanese culture, go-karting with friends, and long conversations about philosophy and learning. I speak Uzbek, Russian and English, and I'm picking up conversational Mandarin.
+
+Things I like: natural beauty, building up knowledge, writing things down, very, very close communities.
+
+Things I don't like: social media, wasting anything.

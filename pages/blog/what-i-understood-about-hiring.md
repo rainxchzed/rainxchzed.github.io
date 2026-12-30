@@ -1,5 +1,5 @@
 ---
-title: What i understood about hiring
+title: What I understood about hiring
 description: Before i never really understood why some companies made hiring
   process so long - like weeks up to month sometimes - and why they might reject
   even if you are perfect match.
